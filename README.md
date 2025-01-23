@@ -22,9 +22,14 @@ Commits to the branch should only happen via pull request.
 Release branches are branched off of `main` when a release is desired.
 Commits to release branches should only happen via pull request.
 
-### Issue branches (`feature/[ISSUE ID]`)
+### Issue branches (`feature/[ISSUE ID]-[Description]`)
 
-Issue branches should be branched off of `dev` or `main`. Commits to this branch should happen directly, we don't need any pull requests to merge anything into an issue branch.
+Issue branches should be branched off of `dev` or `main`. 
+Branch names should contain the issue id and a few words of description to explain what the branch is about.
+
+For example: `feature/SCRUM-2-set-up-repo`
+
+Commits to this branch should happen directly, we don't need any pull requests to merge anything into an issue branch.
 
 ## Commit style
 
