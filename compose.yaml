@@ -8,6 +8,9 @@ services:
       dockerfile: prod.dockerfile
     ports:
       - ${PROD_LOCAL_PORT:-3000}:3000 # Default 3000, but allow override
+   
+    env_file:
+      - .env
 
   # Development service. Run using
   #     docker-compose up dev --build --watch
@@ -41,6 +44,10 @@ services:
       
     ports:
       - ${DEV_LOCAL_PORT:-3000}:3000 # Default 3000, but allow override
+
+    env_file:
+      - .env
+
     depends_on:
       db:
         condition: service_healthy
@@ -50,16 +57,17 @@ services:
   # You shouldn't have to call this manually, it should instead be launched
   # automatically when composing the dev service.
   db:
-    image: postgres
+    build:
+      context: go-pulse
+      dockerfile: db.dockerfile
+      args:
+        - POSTGRES_DB
+        - POSTGRES_USER
+        - POSTGRES_PASSWORD
     profiles:
       - dev
-    user: postgres
     volumes:
       - db-data:/var/lib/postgresql/data
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-testdb} # TODO: Change this when setting up a proper database
-      POSTGRES_USER:
-      POSTGRES_PASSWORD:
     expose:
       - 5432
     ports:
@@ -69,6 +77,9 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+    env_file:
+      - ./.env
 
 # Volume to allow for persistent local database data.
 volumes:
