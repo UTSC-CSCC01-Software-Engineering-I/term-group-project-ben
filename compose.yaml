@@ -1,0 +1,75 @@
+services:
+  # Production service (the default service run). Run using
+  #     docker-compose up --build
+  # Creates an production build, expecting to connect to a cloud database.
+  prod:
+    build:
+      context: go-pulse
+      dockerfile: prod.dockerfile
+    ports:
+      - ${PROD_LOCAL_PORT:-3000}:3000 # Default 3000, but allow override
+
+  # Development service. Run using
+  #     docker-compose up dev --build --watch
+  # Creates a development build with a local database.
+  dev:
+    profiles:
+      - dev
+    build:
+      context: go-pulse
+      dockerfile: dev.dockerfile
+    develop:
+      watch: # https://docs.docker.com/compose/how-tos/file-watch/
+          # On changes to any source file, update the files within the docker 
+          # container automatically
+        - path: ./go-pulse
+          action: sync
+          target: /app
+          ignore:
+            - .next/
+            - node_modules/
+            - package.json
+            - packet-lock.json
+          
+          # On changes to dependencies, rebuild the docker container automatically.
+        - path: ./go-pulse/package.json
+          action: rebuild
+          target: /package.json
+        - path: ./go-pulse/package-lock.json
+          action: rebuild
+          target: /package-lock.json
+      
+    ports:
+      - ${DEV_LOCAL_PORT:-3000}:3000 # Default 3000, but allow override
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Database image. Run using 
+  #     docker-compose up db --build
+  # You shouldn't have to call this manually, it should instead be launched
+  # automatically when composing the dev service.
+  db:
+    image: postgres
+    profiles:
+      - dev
+    user: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-testdb} # TODO: Change this when setting up a proper database
+      POSTGRES_USER:
+      POSTGRES_PASSWORD:
+    expose:
+      - 5432
+    ports:
+      - ${DB_LOCAL_PORT:-5432}:5432 # Default 5432, but allow override
+    healthcheck:
+      test: [ "CMD", "pg_isready" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+# Volume to allow for persistent local database data.
+volumes:
+  db-data:

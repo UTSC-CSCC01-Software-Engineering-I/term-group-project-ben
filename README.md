@@ -4,16 +4,43 @@
 
 ## Building and Deploying
 
+### Using Docker Compose
+
+> [!IMPORTANT]
+> Requires Docker Compose 2.22.0 or later.
+
+#### Start a development server using:
+```bash
+docker-compose up dev --build --watch
+```
+This command launches a development server (the equivalent of running `npm run dev`) and launches and connects a local postgres instance.
+The `--watch` flag allows docker to automatically refresh or rebuild on any file changes when using it for local development.
+
+Environment variables can be passed into docker using a `.env` file at the project root.
+
+> [!NOTE]
+> Changing source files should reflect within the docker container almost immediately (or on a page refresh). However, installing any new `npm` packages will require a full container rebuild, which is slower. You can see the current progress of the refresh/rebuild on the terminal running `--watch`.
+
+The app automatically launches to port `3000`, but this can be modified by providing a `DEV_LOCAL_PORT` environment variable.
+
+#### Start a production server using:
+```bash
+docker-compose up prod --build
+```
+or, as production is the default service launched:
+```bash
+docker-compose up --build
+```
+Production servers are launched without a local database backing them. Connect them up to a cloud database by providing the necessary environment variables.
+
 ### Manual Deployment
 
-#### Launching NextJS
-
-Start a development server using:
+#### Start a development server using:
 ```bash
 npm run dev
 ```
 
-Start a production server using:
+#### Start a production server using:
 ```bash
 npm start
 ```
@@ -21,14 +48,14 @@ npm start
 > [!NOTE]
 > Local servers are launched on [localhost:3000](http://localhost:3000).
 
-Build the application using:
+#### Build the application using:
 ```bash
 npm run build
 ``` 
 > [!NOTE]
 > Built code can be found in the `go-pulse/.next` directory.
 
-ESLint errors and warnings can be checked using:
+#### ESLint errors and warnings can be checked using:
 ```bash
 npm run lint
 ```
