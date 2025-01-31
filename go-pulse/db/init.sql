@@ -1,4 +1,4 @@
 CREATE TABLE note (
-    id INTEGER PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     content VARCHAR(100)
 );
