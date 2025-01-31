@@ -13,4 +13,6 @@ ENV POSTGRES_PASSWORD ${POSTGRES_PASSWORD}
 EXPOSE 5432
 ENV PORT=5432
 
-COPY db/init.sql /docker-entrypoint-initdb.d/init.sql
+WORKDIR /
+
+COPY ./src/app/db/init.sql /docker-entrypoint-initdb.d/init.sql

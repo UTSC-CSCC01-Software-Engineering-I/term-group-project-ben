@@ -23,6 +23,24 @@ Environment variables can be passed into docker using a `.env` file at the proje
 
 The app automatically launches to port `3000`, but this can be modified by providing a `DEV_LOCAL_PORT` environment variable.
 
+Databases within the postgres container can be accessed by running
+```bash
+psql postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}@localhost:{POSTGRES_LOCAL_PORT}/{POSTGRES_DB}
+```
+For example, if you launch docker compose with the following environment variables:
+```bash
+POSTGRES_HOST=localhost
+POSTGRES_DB=testdb
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres 
+DB_LOCAL_PORT=50432
+DB_REMOTE_PORT=5432
+```
+This database can be connected to directly using:
+```bash
+psql postgresql://postgres:postgres@localhost:50432/testdb
+```
+
 #### Start a production server using:
 ```bash
 docker-compose up prod --build
@@ -32,33 +50,6 @@ or, as production is the default service launched:
 docker-compose up --build
 ```
 Production servers are launched without a local database backing them. Connect them up to a cloud database by providing the necessary environment variables.
-
-### Manual Deployment
-
-#### Start a development server using:
-```bash
-npm run dev
-```
-
-#### Start a production server using:
-```bash
-npm start
-```
-
-> [!NOTE]
-> Local servers are launched on [localhost:3000](http://localhost:3000).
-
-#### Build the application using:
-```bash
-npm run build
-``` 
-> [!NOTE]
-> Built code can be found in the `go-pulse/.next` directory.
-
-#### ESLint errors and warnings can be checked using:
-```bash
-npm run lint
-```
 
 ## Branch policies
 
