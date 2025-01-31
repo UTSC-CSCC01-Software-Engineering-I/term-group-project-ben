@@ -2,6 +2,37 @@
 
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=17758508&assignment_repo_type=AssignmentRepo)
 
+## Building and Deploying
+
+### Manual Deployment
+
+#### Launching NextJS
+
+Start a development server using:
+```bash
+npm run dev
+```
+
+Start a production server using:
+```bash
+npm start
+```
+
+> [!NOTE]
+> Local servers are launched on [localhost:3000](http://localhost:3000).
+
+Build the application using:
+```bash
+npm run build
+``` 
+> [!NOTE]
+> Built code can be found in the `go-pulse/.next` directory.
+
+ESLint errors and warnings can be checked using:
+```bash
+npm run lint
+```
+
 ## Branch policies
 
 We are developing with 4 types of branches:
