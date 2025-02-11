@@ -1,28 +1,37 @@
+"use client";
 import PostButton from './components/PostButton';
 import pool from './db/database';
 import dotenv from 'dotenv';
-
-dotenv.config();
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import LogoutButton from "./components/LogoutButton";
 
 export default function Home() {
-  // For more on server actions, see:
-  // https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations
-  // In essence, this just provides a simpler way to write a POST call from the client.
-  const addNote = async () => {
-    'use server';
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
-    // Currently, we just insert a dummy string into our test database.
-    // The updates can be seen by connecting to the db manually (see the README on how to do that).
-    try {
-      await pool.query("INSERT INTO note (content) VALUES ('hello, world')");
-    } catch (e) {
-      console.log('addNote', e);
-    }
-  }
+  useEffect(() => {
+    const checkAuth = async () => {
+      const res = await fetch("/api/check-auth", { credentials: "include" });
+
+      if (!res.ok) {
+        router.push("/login");
+      } else {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, [router]);
+
+  if (loading) return <p>Loading...</p>;
 
   return (
-    <main className="p-20">
-      <PostButton postAction={addNote} />
-    </main>
+    <div>
+      <LogoutButton />
+      <main className="p-20">
+        <h1>Welcome to Go Pulse</h1>
+      </main>
+    </div>
   );
 }
