@@ -4,7 +4,7 @@ import ExerciseData from '@/app/models/ExerciseData';
 import { faHeart } from '@fortawesome/free-regular-svg-icons/faHeart';
 import { faHeart as faSolidHeart } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Props {
   className?: string;
@@ -13,29 +13,38 @@ interface Props {
 
 export default function ExerciseBottomSheet({ className, data }: Props) {
   const [isLiked, setIsLiked] = useState(true);
-  const [timeRemaining, setTimeRemaining] = useState(`${data.mins ?? 0}m 0s`);
+  const [isPaused, setIsPaused] = useState(false);
+  const [displayTimeRemaining, setDisplayTimeRemaining] = useState(`${data.mins}m 0s`);
+  const remainingMillis = useRef((data.mins ?? 0) * 60 * 1000);
 
   const onLikedButtonClicked = () => {
     setIsLiked(!isLiked);
   };
 
+  const onPauseButtonClicked = () => {
+    setIsPaused(!isPaused);
+  };
+
   useEffect(() => {
     const startTimedExercise = () => {
-      const start = Date.now();
-      const minsInMillis = (data.mins ?? 0) * 60 * 1000;
+      const oneSecondInMillis = 1 * 1000; 
 
-      const timerId = setInterval(() => {
-        const elapsedMillis = Date.now() - start;
-        if (elapsedMillis >= minsInMillis) {
-          clearInterval(timerId);
-          setTimeRemaining(`0m 0s`);
-          return timerId;
+      const timerId = setInterval(() => { 
+        if (isPaused) {
+          return;
         }
 
-        const timeLeft = new Date(minsInMillis - elapsedMillis);
-        const minsLeft = timeLeft.getMinutes();
-        const secsLeft = timeLeft.getSeconds();
-        setTimeRemaining(`${minsLeft}m ${secsLeft}s`);
+        if (remainingMillis.current <= 0) {
+          setDisplayTimeRemaining(`All done!`);
+          clearInterval(timerId);
+          return;
+        }
+
+        remainingMillis.current -= oneSecondInMillis;
+        const remainingTime = new Date(remainingMillis.current);
+        const remainingMins = remainingTime.getMinutes();
+        const remainingSecs = remainingTime.getSeconds();
+        setDisplayTimeRemaining(`${remainingMins}m ${remainingSecs}s`);
       }, 1000);
 
       return timerId;
@@ -47,7 +56,7 @@ export default function ExerciseBottomSheet({ className, data }: Props) {
         clearInterval(timerId);
       };
     }
-  }, [data.exerciseType, data.mins]);
+  }, [data.exerciseType, isPaused]);
 
   return (
     <div
@@ -56,7 +65,7 @@ export default function ExerciseBottomSheet({ className, data }: Props) {
       <h1 className="text-xl flex-initial">{data.exerciseName}</h1>
       <div className="flex-auto flex flex-col gap-2 items-center justify-center">
         <p className="text-sm text-center">Time Remaining:</p>
-        <p className="text-4xl text-center">{timeRemaining}</p>
+        <p className="text-4xl text-center">{displayTimeRemaining}</p>
       </div>
       <p className="flex-auto text-justify text-sm h-fit">
         {data.exerciseDescription}
@@ -75,7 +84,10 @@ export default function ExerciseBottomSheet({ className, data }: Props) {
           </div>
         </button>
         <div className="flex-initial flex gap-0 min-w-48 w-full max-w-64">
-          <button className="bg-green-600 rounded-l-md h-full w-full max-w-32 border border-r-2 border-green-800 text-white hover:bg-green-700 transition-colors">
+          <button
+            className="bg-green-600 rounded-l-md h-full w-full max-w-32 border border-r-2 border-green-800 text-white hover:bg-green-700 transition-colors"
+            onClick={onPauseButtonClicked}
+          >
             Pause
           </button>
           <button className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-700 text-white hover:bg-green-700 transition-colors">
