@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import YouTubePlayer from "../components/YouTubePlayer";
-import Link from "next/link";
+import NavBar from "../components/NavBar";
+import ExerciseSelector from "../components/ExerciseSelector";
+
 
 export default function ExerciseVideosPage() {
 
@@ -37,42 +39,27 @@ export default function ExerciseVideosPage() {
   }, []);
 
     return (
+        <main className="p-20">
+            <NavBar />
 
-      <main className="p-20">
-      {/* Navigation Bar */}
-      <nav className="bg-gray-800 text-white p-4 flex space-x-4">
-          <Link href="/" className="hover:underline">
-              Home
-          </Link>
-          <Link href="/exerciseVideos" className="hover:underline">
-              Info
-          </Link>
-          <Link href="/about" className="hover:underline">
-              About
-          </Link>
-      </nav>
+            <h1 className="text-2xl font-bold">Exercise Videos</h1>
+            <p>This is the Exercise Videos page.</p>
 
-      <h1 className="text-2xl font-bold">Exercise Videos</h1>
-      <p>This is the Exercise Videos page.</p>
+            {/* Video Selection Dropdown */}
+            {exercises.length > 0 ? (
+                <>
+                    <ExerciseSelector 
+                        exercises={exercises} 
+                        selectedVideoId={videoId} 
+                        onSelect={setVideoId} 
+                    />
 
-      {/* Video Selection Dropdown */}
-      {exercises.length > 0 ? (
-          <select
-              onChange={(e) => handleVideoSelection(e.target.value)}
-              value={videoId}
-              className="mb-6"
-          >
-              {exercises.map((exercise) => (
-                  <option key={exercise.id} value={exercise.youtube_url}>
-                      {exercise.name}
-                  </option>
-              ))}
-          </select>
-      ) : (
-          <p>Loading exercises...</p>
-      )}
-
-      <YouTubePlayer videoId={videoId} />
-  </main>
-);
-  }
+                    {/* Render YouTube Player only if exercises exist */}
+                    <YouTubePlayer videoId={videoId} />
+                </>
+            ) : (
+                <p>Loading exercises...</p>
+            )}
+        </main>
+    );
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PostButton from "./components/PostButton";
+import NavBar from "./components/NavBar";
 import pool from "./db/database";
 import dotenv from "dotenv";
 
@@ -18,18 +19,7 @@ export default function Home() {
 
   return (
     <main className="p-20">
-      {/* Navigation Bar */}
-      <nav className="bg-gray-800 text-white p-4 flex space-x-4">
-        <Link href="/" className="hover:underline">
-          Home
-        </Link>
-        <Link href="/exerciseVideos" className="hover:underline">
-          Info
-        </Link>
-        <Link href="/about" className="hover:underline">
-          About
-        </Link>
-      </nav>
+      <NavBar />      
 
       {/* Page Content */}
       <h1 className="text-2xl font-bold mt-6">Welcome to the Home Page</h1>
