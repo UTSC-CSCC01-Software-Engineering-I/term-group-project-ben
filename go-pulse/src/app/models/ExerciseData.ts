@@ -3,7 +3,7 @@ export default interface ExerciseData {
   exerciseDescription: string;
   exerciseImagePath: string;
   exerciseType: 'Timed' | 'Sets';
-  minsPerformed?: number;
+  mins?: number;
   sets?: number;
   reps?: number;
 }

@@ -9,7 +9,7 @@ export default function ExerciseScreen() {
       "Always warm up before starting and maintain proper form by keeping your posture upright and landing softly on your feet to reduce impact. Stay aware of your surroundings by running in well-lit areas, wearing reflective gear if it's dark, and listening at a volume that allows you to hear traffic and other hazards.",
     exerciseImagePath: '/stock-running.jpg',
     exerciseType: 'Timed',
-    minsPerformed: 60,
+    mins: 60,
   };
 
   return (
@@ -19,10 +19,13 @@ export default function ExerciseScreen() {
           src={dummyData.exerciseImagePath}
           alt=""
           fill
-          className="w-full h-full object-cover object-top"
+          className="w-full h-2/3 object-cover object-top"
         />
       </div>
-      <ExerciseBottomSheet className="bg-white flex-auto rounded-3xl" data={dummyData} />
+      <ExerciseBottomSheet
+        className="absolute z-10 top-1/3 w-full h-2/3 flex-auto"
+        data={dummyData}
+      />
     </main>
   );
 }
