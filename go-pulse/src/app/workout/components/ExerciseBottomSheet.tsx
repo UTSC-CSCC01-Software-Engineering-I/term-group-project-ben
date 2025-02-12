@@ -60,19 +60,19 @@ export default function ExerciseBottomSheet({ className, data }: Props) {
 
   return (
     <div
-      className={`${className ?? ''} flex p-5 flex-col rounded-3xl bg-gray-100`}
+      className={`${className ?? ''} flex flex-col p-5 rounded-3xl bg-gray-100`}
     >
-      <h1 className="text-xl flex-initial">{data.exerciseName}</h1>
+      <h1 className="flex-initial text-xl ">{data.exerciseName}</h1>
       <div className="flex-auto flex flex-col gap-2 items-center justify-center">
         <p className="text-sm text-center">Time Remaining:</p>
         <p className="text-4xl text-center">{displayTimeRemaining}</p>
       </div>
-      <p className="flex-auto text-justify text-sm h-fit">
+      <p className="flex-auto h-fit text-justify text-sm">
         {data.exerciseDescription}
       </p>
-      <div className="flex flex-row justify-between items-stretch py-10 w-full gap-5 px-2">
+      <div className="flex flex-row justify-between items-stretch w-full gap-5 px-2 py-10">
         <button
-          className="px-2 border-gray-200 border bg-white rounded-md w-fit h-fit"
+          className="w-fit h-fit px-2 border-gray-200 border bg-white rounded-md"
           onClick={onLikedButtonClicked}
         >
           <div className="w-5 h-5 my-3 mx-7">
@@ -90,7 +90,7 @@ export default function ExerciseBottomSheet({ className, data }: Props) {
           >
             Pause
           </button>
-          <button className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-700 text-white hover:bg-green-700 transition-colors">
+          <button className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-800 text-white hover:bg-green-700 transition-colors">
             Skip
           </button>
         </div>
