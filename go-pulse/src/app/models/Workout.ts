@@ -2,7 +2,7 @@ export default interface ExerciseData {
   name: string;
   description: string;
   imagePath: string;
-  video_url?: string;
+  video_id?: string;
   type: 'Timed' | 'Sets';
   mins?: number;
   sets?: number;
