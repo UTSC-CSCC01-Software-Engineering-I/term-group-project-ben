@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import ExerciseBottomSheet from './components/ExerciseBottomSheet';
+import ExerciseBottomSheet from './Components/ExerciseBottomSheet';
 import ExerciseData from '../models/ExerciseData';
 
 export default function ExerciseScreen() {

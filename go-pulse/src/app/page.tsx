@@ -1,7 +1,5 @@
 "use client";
 import NavBar from "./components/NavBar";
-import PostButton from './components/PostButton';
-import dotenv from 'dotenv';
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import LogoutButton from "./components/LogoutButton";
