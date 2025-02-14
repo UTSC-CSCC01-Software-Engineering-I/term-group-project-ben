@@ -11,11 +11,11 @@ interface Props {
   data: ExerciseData;
 }
 
-export default function ExerciseBottomSheet({ className, data }: Props) {
+export default function TimedBottomSheet({ className, data }: Props) {
   const [isLiked, setIsLiked] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [displayTimeRemaining, setDisplayTimeRemaining] = useState(`${data.mins}m 0s`);
-  const remainingMillis = useRef((data.mins ?? 0) * 60 * 1000);
+  const remainingMillis = useRef((data.mins!) * 60 * 1000);
 
   const onLikedButtonClicked = () => {
     setIsLiked(!isLiked);
