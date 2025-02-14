@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import NavBar from "./components/NavBar";
 import PostButton from './components/PostButton';
 import pool from './db/database';
 import dotenv from 'dotenv';
@@ -27,10 +29,12 @@ export default function Home() {
   if (loading) return <p>Loading...</p>;
 
   return (
-    <div>
+    <div>      
+      <NavBar />
       <LogoutButton />
       <main className="p-20">
-        <h1>Welcome to Go Pulse</h1>
+        {/* Page Content */}
+        <h1 className="text-2xl font-bold mt-6">Welcome to the Home Page</h1>
       </main>
     </div>
   );
