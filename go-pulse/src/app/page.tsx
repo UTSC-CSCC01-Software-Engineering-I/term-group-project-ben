@@ -1,4 +1,3 @@
-import Link from "next/link";
 import PostButton from "./components/PostButton";
 import NavBar from "./components/NavBar";
 import pool from "./db/database";
