@@ -6,10 +6,6 @@ import pool from "@/app/db/database";
 const SECRET = process.env.JWT_SECRET!;
 
 export async function POST(req: Request) {
-
-  console.log("JWT_SECRET:", process.env.JWT_SECRET);
-
-
   try {
     const { username, password } = await req.json();
 
@@ -28,7 +24,6 @@ export async function POST(req: Request) {
     // Compare password
     const isValid = await bcrypt.compare(password, user.password);
     if (!isValid) {
-      console.log("Invalid credentials");
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 

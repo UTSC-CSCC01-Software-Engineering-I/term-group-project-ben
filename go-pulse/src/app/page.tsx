@@ -12,8 +12,6 @@ export default function Home() {
     const checkAuth = async () => {
       const res = await fetch("/api/check-auth", { credentials: "include" });
 
-      console.log("Response:", res);
-
       if (!res.ok) {
         router.push("/login");
       } else {
