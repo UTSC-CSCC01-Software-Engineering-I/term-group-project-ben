@@ -19,6 +19,7 @@ export default function TimedBottomSheet({
 }: Props) {
   const [isLiked, setIsLiked] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
   const [displayTimeRemaining, setDisplayTimeRemaining] = useState(
     `${data.mins}m 0s`
   );
@@ -43,8 +44,8 @@ export default function TimedBottomSheet({
 
         if (remainingMillis.current <= 0) {
           setDisplayTimeRemaining(`All done!`);
+          setIsFinished(true);
           clearInterval(timerId);
-          onCompletion();
           return;
         }
 
@@ -91,8 +92,9 @@ export default function TimedBottomSheet({
         </button>
         <div className="flex-initial flex gap-0 min-w-48 w-full max-w-64">
           <button
-            className="bg-green-600 rounded-l-md h-full w-full max-w-32 border border-r-2 border-green-800 text-white hover:bg-green-700 transition-colors"
+            className="bg-green-600 rounded-l-md h-full w-full max-w-32 border border-r-2 border-green-800 text-white hover:bg-green-700 disabled:text-gray-600 disabled:bg-green-800 transition-colors"
             onClick={onPauseButtonClicked}
+            disabled={isFinished}
           >
             Pause
           </button>
@@ -100,7 +102,7 @@ export default function TimedBottomSheet({
             className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-800 text-white hover:bg-green-700 transition-colors"
             onClick={onCompletion}
           >
-            Skip
+            {isFinished ? 'Complete' : 'Skip'}
           </button>
         </div>
       </div>
