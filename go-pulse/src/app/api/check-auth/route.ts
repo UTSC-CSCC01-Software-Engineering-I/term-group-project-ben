@@ -6,6 +6,8 @@ const SECRET = process.env.JWT_SECRET!;
 export async function GET(req: Request) {
   const token = req.headers.get("cookie")?.split("token=")[1]?.split(";")[0];
 
+  console.log("Token:", token);
+
   if (!token) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
