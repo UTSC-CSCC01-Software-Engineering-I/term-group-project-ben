@@ -1,6 +1,6 @@
 'use client';
 
-import ExerciseData from '@/app/models/ExerciseData';
+import ExerciseData from '@/app/models/Workout';
 import { faHeart } from '@fortawesome/free-regular-svg-icons/faHeart';
 import { faHeart as faSolidHeart } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -9,13 +9,20 @@ import { useEffect, useRef, useState } from 'react';
 interface Props {
   className?: string;
   data: ExerciseData;
+  onCompletion: () => void;
 }
 
-export default function TimedBottomSheet({ className, data }: Props) {
+export default function TimedBottomSheet({
+  className,
+  data,
+  onCompletion,
+}: Props) {
   const [isLiked, setIsLiked] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const [displayTimeRemaining, setDisplayTimeRemaining] = useState(`${data.mins}m 0s`);
-  const remainingMillis = useRef((data.mins!) * 60 * 1000);
+  const [displayTimeRemaining, setDisplayTimeRemaining] = useState(
+    `${data.mins}m 0s`
+  );
+  const remainingMillis = useRef(data.mins! * 60 * 1000);
 
   const onLikedButtonClicked = () => {
     setIsLiked(!isLiked);
@@ -27,9 +34,9 @@ export default function TimedBottomSheet({ className, data }: Props) {
 
   useEffect(() => {
     const startTimedExercise = () => {
-      const oneSecondInMillis = 1 * 1000; 
+      const oneSecondInMillis = 1 * 1000;
 
-      const timerId = setInterval(() => { 
+      const timerId = setInterval(() => {
         if (isPaused) {
           return;
         }
@@ -37,6 +44,7 @@ export default function TimedBottomSheet({ className, data }: Props) {
         if (remainingMillis.current <= 0) {
           setDisplayTimeRemaining(`All done!`);
           clearInterval(timerId);
+          onCompletion();
           return;
         }
 
@@ -50,26 +58,24 @@ export default function TimedBottomSheet({ className, data }: Props) {
       return timerId;
     };
 
-    if (data.exerciseType === 'Timed') {
+    if (data.type === 'Timed') {
       const timerId = startTimedExercise();
       return () => {
         clearInterval(timerId);
       };
     }
-  }, [data.exerciseType, isPaused]);
+  }, [data.type, isPaused, onCompletion]);
 
   return (
     <div
       className={`${className ?? ''} flex flex-col p-5 rounded-3xl bg-gray-100`}
     >
-      <h1 className="flex-initial text-xl ">{data.exerciseName}</h1>
+      <h1 className="flex-initial text-xl ">{data.name}</h1>
       <div className="flex-auto flex flex-col gap-2 items-center justify-center">
         <p className="text-sm text-center">Time Remaining:</p>
         <p className="text-4xl text-center">{displayTimeRemaining}</p>
       </div>
-      <p className="flex-auto h-fit text-justify text-sm">
-        {data.exerciseDescription}
-      </p>
+      <p className="flex-auto h-fit text-justify text-sm">{data.description}</p>
       <div className="flex flex-row justify-between items-stretch w-full gap-5 px-2 py-10">
         <button
           className="w-fit h-fit px-2 border-gray-200 border bg-white rounded-md"
@@ -90,7 +96,10 @@ export default function TimedBottomSheet({ className, data }: Props) {
           >
             Pause
           </button>
-          <button className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-800 text-white hover:bg-green-700 transition-colors">
+          <button
+            className="bg-green-600 rounded-r-md h-full w-full max-w-32 border border-green-800 text-white hover:bg-green-700 transition-colors"
+            onClick={onCompletion}
+          >
             Skip
           </button>
         </div>

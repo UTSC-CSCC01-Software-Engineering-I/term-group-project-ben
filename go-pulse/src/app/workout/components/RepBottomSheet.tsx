@@ -1,22 +1,22 @@
 'use client';
 
-import ExerciseData from '@/app/models/ExerciseData';
+import ExerciseData from '@/app/models/Workout';
 import { useState } from 'react';
 
 interface Props {
   className?: string;
   data: ExerciseData;
   isCapped: boolean;
+  onCompletion: () => void;
 }
 
-export default function RepBottomSheet({ className, data, isCapped }: Props) {
+export default function RepBottomSheet({ className, data, isCapped, onCompletion }: Props) {
   const [reps, setReps] = useState(1);
   const [sets, setSets] = useState(1);
 
   const nextRep = () => {
     if (isCapped && reps >= data.reps! - 1) {
-      setReps(1);
-      setSets(sets + 1);
+      nextSet();
       return;
     }
 
@@ -24,25 +24,21 @@ export default function RepBottomSheet({ className, data, isCapped }: Props) {
   };
 
   const nextSet = () => {
+    console.log("next set");
     if (isCapped && sets >= data.sets! - 1) {
-      //...
+      onCompletion();
     }
 
     setReps(1);
     setSets(sets + 1);
   };
 
-  const resetWorkout = () => {
-    setSets(1);
-    setReps(1);
-  };
-
   return (
     <div
       className={`${className ?? ''} flex flex-col p-5 rounded-3xl bg-gray-100`}
     >
-      <h1 className="text-3xl text-center">{data.exerciseName}</h1>
-      <p className="text-center">{data.exerciseDescription}</p>
+      <h1 className="text-3xl text-center">{data.name}</h1>
+      <p className="flex-auto h-fit text-justify text-sm">{data.description}</p>
 
       <div className="flex flex-col items-center gap-2">
         <div className="flex justify-between gap-3">
@@ -83,9 +79,9 @@ export default function RepBottomSheet({ className, data, isCapped }: Props) {
         <div className="flex justify-center w-full mt-4">
           <button
             className="bg-red-600 rounded-md h-16 w-48 border border-r-2 border-red-800 text-white hover:bg-red-700 transition-colors"
-            onClick={resetWorkout}
+            onClick={onCompletion}
           >
-            {isCapped ? "Skip" : "Next Workout"}
+            {isCapped ? 'Skip' : 'Next Workout'}
           </button>
         </div>
       </div>
