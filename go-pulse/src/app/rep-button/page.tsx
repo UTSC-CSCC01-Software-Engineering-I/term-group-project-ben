@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import RepBottomButton from '../Workout/Components/RepBottomButton';
+import RepBottomButton from './components/RepBottomButton';
 import RepData from '../models/RepData';
 
 export default function RepScreen() {
