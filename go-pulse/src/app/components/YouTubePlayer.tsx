@@ -7,22 +7,6 @@ declare global {
   }
 }
 
-// interface YouTubePlayerEvent {
-//   target: YT.Player;
-// }
-
-// interface YouTubePlayerOptions {
-//   height?: string;
-//   width?: string;
-//   videoId?: string;
-//   playerVars?: Record<string, string | number>;
-//   events?: {
-//     onReady?: (event: YouTubePlayerEvent) => void;
-//     onStateChange?: (event: YouTubePlayerEvent) => void;
-//     onError?: (event: YouTubePlayerEvent) => void;
-//   };
-// }
-
 import { useRef, useEffect, useState } from "react";
 
 const YouTubePlayer = ({ videoId }: { videoId: string }) => {
@@ -78,4 +62,3 @@ const YouTubePlayer = ({ videoId }: { videoId: string }) => {
 };
 
 export default YouTubePlayer;
-
