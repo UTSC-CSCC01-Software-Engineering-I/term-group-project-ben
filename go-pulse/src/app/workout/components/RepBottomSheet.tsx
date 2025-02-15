@@ -24,7 +24,6 @@ export default function RepBottomSheet({ className, data, isCapped, onCompletion
   };
 
   const nextSet = () => {
-    console.log("next set");
     if (isCapped && sets >= data.sets! - 1) {
       onCompletion();
     }

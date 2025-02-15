@@ -10,8 +10,6 @@ export async function middleware(req: NextRequest) {
   if (res.ok) {
     return NextResponse.next();
   } else {
-    console.log(new URL('/api/check-auth', req.url).toString());
-    console.log(new URL('/login', req.url).toString());
     return NextResponse.redirect(new URL('/login', req.url));
   }
 }
