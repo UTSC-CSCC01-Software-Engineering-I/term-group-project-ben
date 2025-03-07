@@ -13,7 +13,8 @@ CREATE TABLE exercises (
 
 CREATE TABLE workout_plans (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL
+    name VARCHAR(255) NOT NULL,
+    image_path VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE workout (
@@ -33,8 +34,8 @@ INSERT INTO exercises (name, description, video_id, image_path) VALUES
 ('Pull Up', 'Always warm up before starting and maintain proper form by keeping your posture upright and landing softly on your feet to reduce impact. Stay aware of your surroundings by running in well-lit areas, wearing reflective gear if it''s dark, and listening at a volume that allows you to hear traffic and other hazards.', 'iWpoegdfgtc', '/weight.jpg'),
 ('Deadlift', 'Always warm up before starting and maintain proper form by keeping your posture upright and landing softly on your feet to reduce impact. Stay aware of your surroundings by running in well-lit areas, wearing reflective gear if it''s dark, and listening at a volume that allows you to hear traffic and other hazards.', 'AweC3UaM14o', '/weight.jpg');
 
-INSERT INTO workout_plans (name) VALUES
-('Easy Workout');
+INSERT INTO workout_plans (name, image_path) VALUES
+('Easy Workout', '/stock-running.jpg');
 
 -- Easy workout steps
 INSERT INTO workout (plan, position, exercise, workout_type, sets, reps) VALUES
@@ -44,3 +45,14 @@ INSERT INTO workout (plan, position, exercise, workout_type, sets, reps) VALUES
 INSERT INTO workout (plan, position, exercise, workout_type, mins) VALUES
 (1, 2, 'Squats', 'Timed', 3),
 (1, 4, 'Squats', 'Timed', 2);
+
+INSERT INTO workout_plans (name, image_path) VALUES
+('Aerobic Workout', '/stock-running.jpg');
+
+-- Aerobic workout steps
+INSERT INTO workout (plan, position, exercise, workout_type, sets, reps) VALUES
+(2, 2, 'Deadlift', 'Sets', 2, 3);
+
+INSERT INTO workout (plan, position, exercise, workout_type, mins) VALUES
+(2, 1, 'Squats', 'Timed', 3),
+(2, 3, 'Squats', 'Timed', 3);

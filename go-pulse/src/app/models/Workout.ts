@@ -1,4 +1,9 @@
-import pool from "../db/database";
+import pool from '../db/database';
+
+export interface WorkoutPlan {
+  id: number;
+  name: string;
+}
 
 export interface ExerciseData {
   name: string;
@@ -13,25 +18,31 @@ export interface ExerciseData {
 
 export type WorkoutState = 'start' | 'paused' | 'running' | 'end';
 
+export async function getAllWorkoutPlans(): Promise<WorkoutPlan[]> {
+  const { rows } = await pool.query('SELECT id, name FROM workout_plans');
+
+  return rows;
+}
+
 export async function getWorkoutPlan(planId: number): Promise<ExerciseData[]> {
-  if (planId < 0)
-    return [];
+  if (planId < 0) return [];
 
   const { rows } = await pool.query(
-  `SELECT
+    `SELECT
     w.position,
     e.name,
     e.description,
     e.video_id AS "videoId",
     e.image_path AS "imagePath",
-    workout_type AS "type",
-    mins,
-    sets,
-    reps
+    w.workout_type AS "type",
+    w.mins,
+    w.sets,
+    w.reps
   FROM workout AS w JOIN exercises AS e ON w.exercise = e.name
   WHERE plan = $1
   ORDER BY w.position ASC`,
-    [planId]);
+    [planId]
+  );
 
   return rows;
 }
